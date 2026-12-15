@@ -28,7 +28,7 @@ public class AutoBasico extends AutoEscala {
     }
 
     public void setAcabado(String acabado) {
-        this.acabado = acabado;
+        this.acabado = acabado;44
     }
 
     @Override
