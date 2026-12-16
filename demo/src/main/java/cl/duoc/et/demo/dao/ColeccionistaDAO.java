@@ -1,7 +1,6 @@
 package cl.duoc.et.demo.dao;
 
 import Model.Coleccionista;
-import cl.duoc.et.demo.config.ConexionBD;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

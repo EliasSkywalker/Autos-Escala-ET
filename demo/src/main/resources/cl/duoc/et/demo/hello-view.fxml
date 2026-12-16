@@ -1,16 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+<VBox alignment="CENTER" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.et.demo.HelloController">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label text="Stock Autos a Escala"/>
+
+    <HBox spacing="8.0">
+        <TextField fx:id="txtCodigo" promptText="Código"/>
+        <TextField fx:id="txtMarca" promptText="Marca"/>
+        <TextField fx:id="txtModelo" promptText="Modelo"/>
+    </HBox>
+
+    <HBox spacing="8.0">
+        <TextField fx:id="txtAnio" promptText="Año (ej. 2024)"/>
+        <TextField fx:id="txtEscala" promptText="Escala (ej. 1:64)"/>
+        <TextField fx:id="txtPrecioBase" promptText="Precio base"/>
+    </HBox>
+
+    <HBox spacing="8.0">
+        <ComboBox fx:id="cmbTipoAuto"/>
+        <TextField fx:id="txtExtra1" promptText="Serie o Edición"/>
+        <TextField fx:id="txtExtra2" promptText="Acabado o N° Serie"/>
+    </HBox>
+
+    <HBox spacing="10.0">
+        <Button text="Guardar Auto" onAction="#onGuardarAutoClick"/>
+        <Button text="Refrescar" onAction="#onRefrescarClick"/>
+    </HBox>
+
+    <Label fx:id="lblEstado" text="Listo"/>
+    <ListView fx:id="lstAutos" prefHeight="180.0"/>
 </VBox>

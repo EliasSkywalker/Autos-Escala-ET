@@ -3,12 +3,12 @@ package cl.duoc.et.demo.dao;
 import Model.AutoBasico;
 import Model.AutoColeccionable;
 import Model.AutoEscala;
-import cl.duoc.et.demo.config.ConexionBD;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,18 +36,18 @@ public class AutoDAO {
             if (auto instanceof AutoBasico basico) {
                 ps.setString(9, basico.getSerie());
                 ps.setString(10, basico.getAcabado());
-                ps.setNull(11, java.sql.Types.VARCHAR);
-                ps.setNull(12, java.sql.Types.INTEGER);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.INTEGER);
             } else if (auto instanceof AutoColeccionable coleccionable) {
-                ps.setNull(9, java.sql.Types.VARCHAR);
-                ps.setNull(10, java.sql.Types.VARCHAR);
+                ps.setNull(9, Types.VARCHAR);
+                ps.setNull(10, Types.VARCHAR);
                 ps.setString(11, coleccionable.getEdicion());
                 ps.setInt(12, coleccionable.getNumeroSerie());
             } else {
-                ps.setNull(9, java.sql.Types.VARCHAR);
-                ps.setNull(10, java.sql.Types.VARCHAR);
-                ps.setNull(11, java.sql.Types.VARCHAR);
-                ps.setNull(12, java.sql.Types.INTEGER);
+                ps.setNull(9, Types.VARCHAR);
+                ps.setNull(10, Types.VARCHAR);
+                ps.setNull(11, Types.VARCHAR);
+                ps.setNull(12, Types.INTEGER);
             }
 
             return ps.executeUpdate() > 0;
